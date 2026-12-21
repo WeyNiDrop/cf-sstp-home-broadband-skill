@@ -53,16 +53,17 @@ if a.clash_out:
     for cc, name in zip(countries, names):
         lines += [
             f"  - name: {name}",
-            "    type: vless",
+            "    type: vmess",
             f"    server: {a.domain}",
             "    port: 443",
             f"    uuid: {a.uuid}",
             "    tls: true",
             f"    servername: {a.domain}",
-            "    client-fingerprint: chrome",
+            "    alterId: 0",
+            "    cipher: auto",
             "    network: ws",
             "    ws-opts:",
-            f"      path: /ch/{cc.lower()}",
+            f"      path: /ch/{cc.lower()}-vmess",
             "      headers:",
             f"        Host: {a.domain}",
         ]
