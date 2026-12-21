@@ -29,7 +29,17 @@ while [ "$attempt" -le 5 ]; do
   attempt=$((attempt + 1))
   sleep 10
 done
-test -s /etc/app/seeds/us.yaml || { echo "No reachable US gateway" >&2; exit 1; }
+if [ -s /etc/app/seeds/us.yaml ]; then
+  # Persist the last good seed so a later restart during an upstream
+  # outage can still start (the refresher will replace the pool).
+  mkdir -p /data 2>/dev/null && cp /etc/app/seeds/us.yaml /data/last-us.yaml 2>/dev/null || true
+elif [ -s /data/last-us.yaml ]; then
+  echo "Seed generation failed; reusing last good seed from /data" >&2
+  cp /data/last-us.yaml /etc/app/seeds/us.yaml
+else
+  echo "No reachable US gateway" >&2
+  exit 1
+fi
 cp /etc/app/seeds/us.yaml /tmp/lists/us.yaml
 
 sed "s/<YOUR_UUID>/$CLIENT_UUID/g" /etc/app/core.yaml > /tmp/core.yaml
