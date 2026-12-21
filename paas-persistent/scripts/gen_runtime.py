@@ -49,7 +49,7 @@ for i, cc in enumerate(avail):
         f'users: [{{username: u, uuid: "{a.uuid}", alterId: 0}}]}}')
     providers.append(
         f'  {lc}: {{type: file, path: /tmp/lists/{lc}.yaml, health-check: '
-        f'{{enable: true, url: "http://www.gstatic.com/generate_204", interval: 30, timeout: 8000, lazy: false}}}}')
+        f'{{enable: true, url: "http://www.gstatic.com/generate_204", interval: 20, timeout: 5000, lazy: false}}}}')
     groups.append(
         f'  - {{name: HOME-{cc}, type: url-test, use: [{lc}], '
         f'url: "http://www.gstatic.com/generate_204", interval: 60, tolerance: 100, lazy: false}}')

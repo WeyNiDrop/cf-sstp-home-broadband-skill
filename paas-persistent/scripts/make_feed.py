@@ -43,9 +43,14 @@ if a.clash_out:
     # included; VMess first for widest client compatibility.
     flags = {"US": "\U0001F1FA\U0001F1F2", "JP": "\U0001F1EF\U0001F1F5",
              "KR": "\U0001F1F0\U0001F1F7", "SG": "\U0001F1F8\U0001F1EC",
-             "HK": "\U0001F1ED\U0001F1F0", "TW": "\U0001F1F9\U0001F1FC"}
+             "HK": "\U0001F1ED\U0001F1F0", "TW": "\U0001F1F9\U0001F1FC",
+             "CA": "\U0001F1E8\U0001F1E6", "DE": "\U0001F1E9\U0001F1EA",
+             "GB": "\U0001F1EC\U0001F1E7", "FR": "\U0001F1EB\U0001F1F7",
+             "AU": "\U0001F1E6\U0001F1FA", "NL": "\U0001F1F3\U0001F1F1"}
     cn_names = {"US": "\u7f8e\u56fd", "JP": "\u65e5\u672c", "KR": "\u97e9\u56fd",
-                "SG": "\u65b0\u52a0\u5761", "HK": "\u9999\u6e2f", "TW": "\u53f0\u6e7e"}
+                "SG": "\u65b0\u52a0\u5761", "HK": "\u9999\u6e2f", "TW": "\u53f0\u6e7e",
+                "CA": "\u52a0\u62ff\u5927", "DE": "\u5fb7\u56fd", "GB": "\u82f1\u56fd",
+                "FR": "\u6cd5\u56fd", "AU": "\u6fb3\u5927\u5229\u4e9a", "NL": "\u8377\u5170"}
     nodes = []
     proxy_lines = []
     for cc in countries:
@@ -178,7 +183,6 @@ rules:
   - RULE-SET,direct,\U0001F1E8\U0001F1F3 \u56fd\u5185\u7f51\u7ad9
   - RULE-SET,proxy,\U0001F530 \u9009\u62e9\u8282\u70b9
   - RULE-SET,cncidr,\U0001F1E8\U0001F1F3 \u56fd\u5185\u7f51\u7ad9,no-resolve
-  - GEOIP,LAN,DIRECT,no-resolve
   - MATCH,\U0001F41F \u6f0f\u7f51\u4e4b\u9c7c
 """
     out = template.replace("__PROXIES__", "\n".join(proxy_lines)).replace("__NODES__", node_list)
