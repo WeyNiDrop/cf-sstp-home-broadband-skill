@@ -34,7 +34,7 @@ cp /etc/app/seeds/us.yaml /tmp/lists/us.yaml
 
 sed "s/<YOUR_UUID>/$CLIENT_UUID/g" /etc/app/core.yaml > /tmp/core.yaml
 sed -e "s/<YOUR_FEED_TOKEN>/$FEED_TOKEN/g" -e "s/__PORT__/$PORT/g" /etc/app/edge.conf > /tmp/edge.conf
-python3 /opt/scripts/make_feed.py --domain "$PUBLIC_HOSTNAME" --uuid "$CLIENT_UUID" --countries US --out /etc/app/feed/list.txt
+python3 /opt/scripts/make_feed.py --domain "$PUBLIC_HOSTNAME" --uuid "$CLIENT_UUID" --countries US --out /etc/app/feed/list.txt --clash-out /etc/app/feed/clash.yaml
 
 /usr/local/bin/core -t -d /tmp -f /tmp/core.yaml
 GOMEMLIMIT=280MiB /usr/local/bin/core -d /tmp -f /tmp/core.yaml &

@@ -47,7 +47,13 @@ console.altare.gg → Apps → New app → **Docker image**：
 https://<PUBLIC_HOSTNAME>/feed-<FEED_TOKEN>
 ```
 
-里面是 Base64 的 vless 链接列表，目前只有美国一个出口（`/ch/us`）。
+里面是 Base64 的 vless 链接列表（小火箭 / v2rayN 用），目前只有美国一个出口（`/ch/us`）。
+
+Clash / Mihomo 客户端不认 Base64 列表，用 YAML 订阅地址：
+
+```
+https://<PUBLIC_HOSTNAME>/clash-<FEED_TOKEN>
+```
 
 ## 注意
 
