@@ -91,16 +91,45 @@ unified-delay: true
 dns:
   enable: true
   ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - '*.lan'
+    - localhost.ptlogin2.qq.com
+    - '+.srv.nintendo.net'
+    - '+.stun.playstation.net'
+    - 'xbox.*.microsoft.com'
+    - '+.xboxlive.com'
+    - '*.msftncsi.com'
+    - '*.msftconnecttest.com'
   default-nameserver:
     - 119.29.29.29
     - 223.5.5.5
     - 114.114.114.114
+  proxy-server-nameserver:
+    - 119.29.29.29
+    - 223.5.5.5
   nameserver:
     - 119.29.29.29
     - 223.5.5.5
     - tls://223.5.5.5
     - tls://223.6.6.6
     - tls://dot.pub
+  fallback:
+    - tls://8.8.8.8
+    - tls://1.1.1.1
+  fallback-filter:
+    geoip: false
+    ipcidr:
+      - 240.0.0.0/4
+sniffer:
+  enable: true
+  override-destination: true
+  sniff:
+    TLS:
+      ports: [443, 8443]
+    HTTP:
+      ports: [80, 8080-8880]
 proxies:
 __PROXIES__
 proxy-groups:
