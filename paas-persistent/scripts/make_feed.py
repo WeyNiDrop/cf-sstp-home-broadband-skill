@@ -81,12 +81,9 @@ if a.clash_out:
                 f"        Host: {a.domain}",
             ]
     node_list = "\n".join(f"      - {n}" for n in nodes)
-    template = """port: 7890
-socks-port: 7891
-allow-lan: false
+    template = """allow-lan: false
 mode: Rule
 log-level: info
-external-controller: 127.0.0.1:9090
 unified-delay: true
 dns:
   enable: true
