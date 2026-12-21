@@ -601,9 +601,38 @@ func main() {
 		}
 		time.Sleep(time.Second)
 	}
-	time.Sleep(time.Duration(envInt("FIRST_REFRESH_DELAY", 300)) * time.Second)
+	loadState()
+	startAdmin()
+	firstDelay := time.Duration(envInt("FIRST_REFRESH_DELAY", 300)) * time.Second
+	timer := time.NewTimer(firstDelay)
+	deadline := time.Now().Add(firstDelay)
 	for {
-		refreshOnce()
-		time.Sleep(time.Duration(interval) * time.Second)
+		statusMu.Lock()
+		nextRefresh = deadline
+		statusMu.Unlock()
+		select {
+		case <-timer.C:
+			runRefresh("schedule")
+		case trig := <-triggerCh:
+			if !timer.Stop() {
+				select {
+				case <-timer.C:
+				default:
+				}
+			}
+			runRefresh(trig)
+		case <-intervalChangedCh:
+			if !timer.Stop() {
+				select {
+				case <-timer.C:
+				default:
+				}
+			}
+			deadline = time.Now().Add(time.Duration(currentInterval()) * time.Second)
+			timer.Reset(time.Until(deadline))
+			continue
+		}
+		deadline = time.Now().Add(time.Duration(currentInterval()) * time.Second)
+		timer.Reset(time.Until(deadline))
 	}
 }
