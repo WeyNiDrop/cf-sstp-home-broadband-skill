@@ -86,11 +86,17 @@ def parse_meta(cfg):
     return server, port, proto
 
 
+_mirror_doc = None
+
+
 def fetch_mirror(cc):
     """Fallback candidate list from the vpngate-list mirror (same source
     the refresher uses). Returns probe-ready dicts with config paths."""
-    req = urllib.request.Request(MIRROR_INDEX, headers={"User-Agent": "Mozilla/5.0"})
-    doc = json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace"))
+    global _mirror_doc
+    if _mirror_doc is None:
+        req = urllib.request.Request(MIRROR_INDEX, headers={"User-Agent": "Mozilla/5.0"})
+        _mirror_doc = json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace"))
+    doc = _mirror_doc
     out = []
     for it in doc.get("servers", []):
         if (it.get("country_code") or "").upper() != cc:

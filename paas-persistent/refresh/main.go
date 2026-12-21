@@ -52,7 +52,7 @@ var (
 	seedDir     = env("SEED_DIR", "/etc/app/seeds")
 	ctl         = env("CORE_API", "http://127.0.0.1:19090")
 	interval    = envInt("REFRESH_SECONDS", 2700)
-	maxN        = envInt("MAX_PER_COUNTRY", 3)
+	maxN        = envInt("MAX_PER_COUNTRY", 4)
 	country     []string
 )
 

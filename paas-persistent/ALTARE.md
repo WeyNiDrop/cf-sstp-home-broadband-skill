@@ -75,3 +75,12 @@ https://<PUBLIC_HOSTNAME>/clash-<FEED_TOKEN>
 上限 2 小时）；10 分钟内全局失败 20 次锁定全部登录 15 分钟；失败响应
 延迟 1 秒；会话为随机令牌 + HttpOnly/Secure/SameSite=Strict Cookie，
 12 小时过期。
+
+
+## 多地区出口
+
+默认开放 JP,KR,HK,TW,SG,US,CA,DE 八个地区的家宽出口，每地区最多
+4 条（种子 4 + 刷新池 4）。可用环境变量 `COUNTRIES` 覆盖
+（逗号分隔的 ISO 国家码，如 `JP,US`）。某地区当轮拿不到种子时自动
+跳过该地区（或复用 /data 里的上次种子），不影响其他地区启动。
+Clash 订阅里每地区有 VMess/VLESS 两个节点，自动选择组跨地区测速。
